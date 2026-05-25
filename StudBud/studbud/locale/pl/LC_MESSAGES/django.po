@@ -1,0 +1,201 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-15 15:46+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: .\studbud\settings.py:117
+msgid "Ukrainian"
+msgstr "ukraiński"
+
+#: .\studbud\settings.py:118
+msgid "English"
+msgstr "angielski"
+
+#: .\studbud\settings.py:119
+msgid "Polish"
+msgstr "Polski"
+
+#: .\templates\base.html:73
+msgid "Habits"
+msgstr "Nawyki"
+
+#: .\templates\base.html:74
+msgid "Statistics"
+msgstr "Statystyka"
+
+#: .\templates\base.html:77
+msgid "Log out"
+msgstr "Wyloguj się"
+
+#: .\templates\base.html:80 .\templates\registration\login.html:19
+msgid "Login"
+msgstr "Login"
+
+#: .\templates\base.html:81
+msgid "Registration"
+msgstr "Rejestracja"
+
+#: .\templates\pomodoro\timer.html:52
+msgid "Focus time"
+msgstr "Czas skupienia"
+
+#: .\templates\pomodoro\timer.html:57
+msgid "Start"
+msgstr "Start"
+
+#: .\templates\pomodoro\timer.html:66
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: .\templates\pomodoro\timer.html:69
+msgid "Focus time (min)"
+msgstr "Czas ustawiania ostrości (min)"
+
+#: .\templates\pomodoro\timer.html:74
+msgid "Break (min)"
+msgstr "Przerwa (min)"
+
+#: .\templates\pomodoro\timer.html:79
+msgid "Change the background"
+msgstr "Zmień tło"
+
+#: .\templates\pomodoro\timer.html:81
+msgid "Watercolours"
+msgstr "Akwarele"
+
+#: .\templates\pomodoro\timer.html:82
+msgid "Mountains"
+msgstr "Góry"
+
+#: .\templates\pomodoro\timer.html:85
+msgid "Settings are applied after reset"
+msgstr "Ustawienia zostaną zastosowane po zresetowaniu"
+
+#: .\templates\registration\login.html:8
+msgid "Login to StudBud"
+msgstr "Zaloguj się do StudBud"
+
+#: .\templates\registration\login.html:12
+msgid "Username"
+msgstr "Nazwa użytkownika"
+
+#: .\templates\registration\login.html:16
+msgid "Password"
+msgstr "Hasło"
+
+#: .\templates\registration\login.html:21
+msgid "Don't have an account?"
+msgstr "Nie masz konta?"
+
+#: .\templates\registration\login.html:21
+msgid "Create it here"
+msgstr "Utwórz go tutaj"
+
+#: .\templates\registration\signup.html:30
+msgid "Account creation"
+msgstr "Tworzenie konta"
+
+#: .\templates\registration\signup.html:34
+#, fuzzy
+#| msgid "Don't have an account?"
+msgid "Create an account"
+msgstr "Nie masz konta?"
+
+#: .\templates\registration\signup.html:36
+#, fuzzy
+#| msgid "Don't have an account?"
+msgid "Already have an account?"
+msgstr "Nie masz konta?"
+
+#: .\templates\registration\signup.html:36
+#, fuzzy
+#| msgid "Login"
+msgid "Login here"
+msgstr "Login"
+
+#: .\templates\tracker\habit_list.html:31
+msgid "My progress"
+msgstr "Mój postęp"
+
+#: .\templates\tracker\habit_list.html:38
+msgid "What are the plans?"
+msgstr "Jakie są plany?"
+
+#: .\templates\tracker\habit_list.html:42
+msgid "Icon"
+msgstr "Ikona"
+
+#: .\templates\tracker\habit_list.html:50
+msgid "Goal (days)"
+msgstr "Cel (dni)"
+
+#: .\templates\tracker\habit_list.html:54
+msgid "Colour"
+msgstr "Kolor"
+
+#: .\templates\tracker\habit_list.html:58
+msgid "Add"
+msgstr "Dodać"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "Progress:"
+msgstr "Postęp:"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "in"
+msgstr "W"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "days"
+msgstr "dni"
+
+#: .\templates\tracker\habit_list.html:99
+#, fuzzy
+#| msgid "Completed today"
+msgid "completed"
+msgstr "Ukończono dzisiaj"
+
+#: .\templates\tracker\habit_list.html:112
+msgid "The list is empty. Perfect time to create a new habit!"
+msgstr "Lista jest pusta. Idealny czas na wyrobienie sobie nowego nawyku!"
+
+#: .\templates\tracker\habit_list.html:120
+msgid "Return to timer"
+msgstr "Wróć do timera"
+
+#: .\templates\tracker\statistics.html:8
+msgid "Login to Success statistics"
+msgstr "Zaloguj się do statystyk sukcesu"
+
+#: .\templates\tracker\statistics.html:14
+msgid "Login to Active habits"
+msgstr "Zaloguj się do Aktywnych nawyków"
+
+#: .\templates\tracker\statistics.html:21
+msgid "Completed today"
+msgstr "Ukończono dzisiaj"
+
+#: .\templates\tracker\statistics.html:29
+msgid "Activity for the last week"
+msgstr "Aktywność w ostatnim tygodniu"
+
+#: .\templates\tracker\statistics.html:34
+#, fuzzy
+#| msgid "Habits"
+msgid "To Habits"
+msgstr "Nawyki"

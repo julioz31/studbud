@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<style>
+    .full-bg-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('/static/images/backgrounds/default.jpg') no-repeat center center;
+        background-size: cover;
+        z-index: -1;
+        transition: background 0.5s ease-in-out;
+    }
+
+    .main-wrapper {
+        height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .timer-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 50px;
+        width: 100%;
+        max-width: 450px;
+        border: 2px solid var(--azure-mist);
+    }
+
+    .settings-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(5px);
+        border-radius: 30px;
+        padding: 30px;
+        width: 280px;
+    }
+</style>
+
+<!-- Аудіо елемент (прихований) -->
+<audio id="alarm-sound" src="/static/audio/alarm.mp3" preload="auto"></audio>
+
+<div class="full-bg-container" id="bg-element"></div>
+
+<div class="main-wrapper">
+    <div class="timer-card shadow-lg text-center">
+        <h2 id="timer-label" class="mb-3 fw-bold" style="color: var(--full-spectrum);">{% translate "Focus time" %}</h2>
+        <div id="timer" class="display-1 fw-bold mb-4" style="color: var(--blue-violet); letter-spacing: -2px;">25:00</div>
+
+        <div class="controls d-flex justify-content-center gap-3">
+            <button id="start-btn" class="btn btn-lg btn-primary px-4 py-3 rounded-pill">
+                <i class="bi bi-play-fill"></i> {% translate "Start" %}
+            </button>
+            <button id="reset-btn" class="btn btn-lg btn-outline-secondary px-4 py-3 rounded-pill">
+                <i class="bi bi-arrow-clockwise"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="settings-card shadow text-start">
+        <h5 class="mb-3 text-center" style="color: var(--full-spectrum);">{% translate "Settings" %}</h5>
+
+        <div class="mb-3">
+            <label class="form-label">{% translate "Focus time (min)" %}</label>
+            <input type="number" id="work-input" class="form-control rounded-3" value="25">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{% translate "Break (min)" %}</label>
+            <input type="number" id="break-input" class="form-control rounded-3" value="5">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{% translate "Change the background" %}</label>
+            <select id="bg-select" class="form-select rounded-3">
+                <option value="default.jpg">{% translate "Watercolours" %}</option>
+                <option value="mountain_view.jpg">{% translate "Mountains" %}</option>
+            </select>
+        </div>
+        <p class="small text-muted text-center mt-3">{% translate "Settings are applied after reset" %}</p>
+    </div>
+</div>
+
+<script>
+    let timer;
+    let isRunning = false;
+    let isWorkSession = true;
+
+    const timerDisplay = document.getElementById('timer');
+    const labelDisplay = document.getElementById('timer-label');
+    const startBtn = document.getElementById('start-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const bgElement = document.getElementById('bg-element');
+    const bgSelect = document.getElementById('bg-select');
+    const alarmSound = document.getElementById('alarm-sound');
+
+    const getWorkTime = () => document.getElementById('work-input').value * 60;
+    const getBreakTime = () => document.getElementById('break-input').value * 60;
+
+    let timeLeft = getWorkTime();
+
+    function updateDisplay() {
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        timerDisplay.innerHTML = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        document.title = `${timerDisplay.innerHTML} - StudBud`;
+    }
+
+    function playAlarm() {
+        alarmSound.play().catch(e => console.log("Потрібна взаємодія користувача для відтворення звуку"));
+    }
+
+    startBtn.onclick = () => {
+        if (!isRunning) {
+            isRunning = true;
+            startBtn.innerHTML = '<i class="bi bi-pause-fill"></i> Пауза';
+            startBtn.classList.replace('btn-primary', 'btn-warning');
+
+            timer = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateDisplay();
+                } else {
+                    clearInterval(timer);
+                    isRunning = false;
+
+                    playAlarm(); // ГРАЄМО ЗВУК ТУТ
+
+                    isWorkSession = !isWorkSession;
+                    timeLeft = isWorkSession ? getWorkTime() : getBreakTime();
+                    labelDisplay.innerText = isWorkSession ? "Focus time" : "Break";
+
+                    updateDisplay();
+                    startBtn.innerHTML = '<i class="bi bi-play-fill"></i> Старт';
+                    startBtn.classList.replace('btn-warning', 'btn-primary');
+                }
+            }, 1000);
+        } else {
+            clearInterval(timer);
+            isRunning = false;
+            startBtn.innerHTML = '<i class="bi bi-play-fill"></i> Continue';
+            startBtn.classList.replace('btn-warning', 'btn-primary');
+        }
+    };
+
+    resetBtn.onclick = () => {
+        clearInterval(timer);
+        alarmSound.pause(); // Зупинити звук при скиданні
+        alarmSound.currentTime = 0;
+        isRunning = false;
+        isWorkSession = true;
+        labelDisplay.innerText = "Focus time";
+        timeLeft = getWorkTime();
+        updateDisplay();
+        startBtn.innerHTML = '<i class="bi bi-play-fill"></i> Start';
+    };
+
+    bgSelect.onchange = () => {
+        bgElement.style.backgroundImage = `url('/static/images/backgrounds/${bgSelect.value}')`;
+    };
+</script>
+{% endblock %}

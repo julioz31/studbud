@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container">
+    <h2 class="text-center mb-4" style="color: var(--full-spectrum);">{% translate "Login to Success statistics" %} 📈</h2>
+
+    <div class="row g-4 mb-5">
+        <!-- Картка: Всього звичок -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0 text-center" style="border-radius: 15px;">
+                <h5 class="text-muted">{% translate "Login to Active habits" %}</h5>
+                <h1 style="color: var(--blue-violet);">{{ total_habits }}</h1>
+            </div>
+        </div>
+        <!-- Картка: Виконано сьогодні -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0 text-center" style="border-radius: 15px;">
+                <h5 class="text-muted">{% translate "Completed today" %}</h5>
+                <h1 class="text-success">{{ completed_today }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графік -->
+    <div class="card p-4 shadow-sm border-0 mb-4" style="border-radius: 15px;">
+        <h5 class="mb-4 text-center">{% translate "Activity for the last week" %}</h5>
+        <canvas id="statsChart" style="max-height: 400px;"></canvas>
+    </div>
+
+    <div class="text-center">
+        <a href="{% url 'habit_list' %}" class="btn btn-primary rounded-pill px-4">{% translate "To Habits" %}</a>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('statsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Виконані завдання',
+                data: {{ values|safe }},
+                borderColor: '#723AEC',
+                backgroundColor: 'rgba(114, 58, 236, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 5,
+                pointBackgroundColor: '#723AEC'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+{% endblock %}

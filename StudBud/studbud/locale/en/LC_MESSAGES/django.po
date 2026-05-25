@@ -1,0 +1,201 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-15 15:46+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\studbud\settings.py:117
+msgid "Ukrainian"
+msgstr "Ukrainian"
+
+#: .\studbud\settings.py:118
+msgid "English"
+msgstr "English"
+
+#: .\studbud\settings.py:119
+msgid "Polish"
+msgstr "Polish"
+
+#: .\templates\base.html:73
+msgid "Habits"
+msgstr "Habits"
+
+#: .\templates\base.html:74
+msgid "Statistics"
+msgstr "Statistics"
+
+#: .\templates\base.html:77
+msgid "Log out"
+msgstr "Log out"
+
+#: .\templates\base.html:80 .\templates\registration\login.html:19
+msgid "Login"
+msgstr "Login"
+
+#: .\templates\base.html:81
+msgid "Registration"
+msgstr "Registration"
+
+#: .\templates\pomodoro\timer.html:52
+msgid "Focus time"
+msgstr "Focus time"
+
+#: .\templates\pomodoro\timer.html:57
+msgid "Start"
+msgstr "Start"
+
+#: .\templates\pomodoro\timer.html:66
+msgid "Settings"
+msgstr "Settings"
+
+#: .\templates\pomodoro\timer.html:69
+msgid "Focus time (min)"
+msgstr "Focus time (min)"
+
+#: .\templates\pomodoro\timer.html:74
+msgid "Break (min)"
+msgstr "Break (min)"
+
+#: .\templates\pomodoro\timer.html:79
+msgid "Change the background"
+msgstr "Change the background"
+
+#: .\templates\pomodoro\timer.html:81
+msgid "Watercolours"
+msgstr "Watercolours"
+
+#: .\templates\pomodoro\timer.html:82
+msgid "Mountains"
+msgstr "Mountains"
+
+#: .\templates\pomodoro\timer.html:85
+msgid "Settings are applied after reset"
+msgstr "Settings are applied after reset"
+
+#: .\templates\registration\login.html:8
+msgid "Login to StudBud"
+msgstr "Login to StudBud"
+
+#: .\templates\registration\login.html:12
+msgid "Username"
+msgstr "Username"
+
+#: .\templates\registration\login.html:16
+msgid "Password"
+msgstr "Password"
+
+#: .\templates\registration\login.html:21
+msgid "Don't have an account?"
+msgstr "Don't have an account?"
+
+#: .\templates\registration\login.html:21
+msgid "Create it here"
+msgstr "Create it here"
+
+#: .\templates\registration\signup.html:30
+msgid "Account creation"
+msgstr "Account creation"
+
+#: .\templates\registration\signup.html:34
+#, fuzzy
+#| msgid "Don't have an account?"
+msgid "Create an account"
+msgstr "Don't have an account?"
+
+#: .\templates\registration\signup.html:36
+#, fuzzy
+#| msgid "Don't have an account?"
+msgid "Already have an account?"
+msgstr "Don't have an account?"
+
+#: .\templates\registration\signup.html:36
+#, fuzzy
+#| msgid "Login"
+msgid "Login here"
+msgstr "Login"
+
+#: .\templates\tracker\habit_list.html:31
+msgid "My progress"
+msgstr "My progress"
+
+#: .\templates\tracker\habit_list.html:38
+msgid "What are the plans?"
+msgstr "What are the plans?"
+
+#: .\templates\tracker\habit_list.html:42
+msgid "Icon"
+msgstr "Icon"
+
+#: .\templates\tracker\habit_list.html:50
+msgid "Goal (days)"
+msgstr "Goal (days)"
+
+#: .\templates\tracker\habit_list.html:54
+msgid "Colour"
+msgstr "Colour"
+
+#: .\templates\tracker\habit_list.html:58
+msgid "Add"
+msgstr "Add"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "Progress:"
+msgstr "Progress:"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "in"
+msgstr "in"
+
+#: .\templates\tracker\habit_list.html:74
+msgid "days"
+msgstr "days"
+
+#: .\templates\tracker\habit_list.html:99
+#, fuzzy
+#| msgid "Completed today"
+msgid "completed"
+msgstr "Completed today"
+
+#: .\templates\tracker\habit_list.html:112
+msgid "The list is empty. Perfect time to create a new habit!"
+msgstr "The list is empty. Perfect time to create a new habit!"
+
+#: .\templates\tracker\habit_list.html:120
+msgid "Return to timer"
+msgstr "Return to timer"
+
+#: .\templates\tracker\statistics.html:8
+msgid "Login to Success statistics"
+msgstr "Login to Success statistics"
+
+#: .\templates\tracker\statistics.html:14
+msgid "Login to Active habits"
+msgstr "Login to Active habits"
+
+#: .\templates\tracker\statistics.html:21
+msgid "Completed today"
+msgstr "Completed today"
+
+#: .\templates\tracker\statistics.html:29
+msgid "Activity for the last week"
+msgstr "Activity for the last week"
+
+#: .\templates\tracker\statistics.html:34
+#, fuzzy
+#| msgid "Habits"
+msgid "To Habits"
+msgstr "Habits"
