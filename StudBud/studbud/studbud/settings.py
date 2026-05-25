@@ -79,9 +79,9 @@ WSGI_APPLICATION = 'studbud.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'studbud_db',  # Назва бази в phpMyAdmin
-        'USER': 'root',  # Твій юзер в XAMPP
-        'PASSWORD': '',  # Зазвичай пустий в XAMPP
+        'NAME': 'studbud_db',
+        'USER': 'root',
+        'PASSWORD': '***',
         'HOST': '127.0.0.1',
         'PORT': '3306',
     }
